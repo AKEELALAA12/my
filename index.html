@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تقييم المشاريع ومصادر التعلم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-color: #00d2ff;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --accent-color: #ff4b2b;
+            --source-bg: #eef2f3;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-top: 5px solid #764ba2;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #4a148c;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .status-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 48%;
+        }
+
+        .btn-good { background: #c8e6c9; color: #2e7d32; }
+        .btn-bad { background: #ffcdd2; color: #c62828; }
+
+        .btn-good.active { background: #4caf50; color: white; }
+        .btn-bad.active { background: #f44336; color: white; }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        /* قسم مصادر التعلم الجديد */
+        .sources-section {
+            max-width: 1200px;
+            margin: 50px auto 0;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .sources-section h2 {
+            text-align: center;
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .source-item {
+            background: var(--source-bg);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .source-item:hover {
+            background: #fff;
+            border-color: #764ba2;
+            color: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .source-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #888;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>لوحة تقييم المشاريع التفاعلية</h1>
+    <p>يرجى إدخال تقييمات الأشخاص أدناه بكل دقة</p>
+</header>
+
+<div class="container" id="cardsContainer"></div>
+
+<div class="sources-section">
+    <h2>📚 مصادر تعلم لغات البرمجة</h2>
+    <div class="sources-grid">
+        <a href="https://www.w3schools.com/cpp/" target="_blank" class="source-item">C++ <span>W3Schools Tutorial</span></a>
+        <a href="https://www.w3schools.com/html/" target="_blank" class="source-item">HTML <span>Structure & Tags</span></a>
+        <a href="https://www.w3schools.com/css/" target="_blank" class="source-item">CSS <span>Design & Styling</span></a>
+        <a href="https://www.w3schools.com/js/" target="_blank" class="source-item">JavaScript <span>Interactivity</span></a>
+        <a href="https://www.python.org/about/getting-started/" target="_blank" class="source-item">Python <span>Official Guide</span></a>
+        <a href="https://www.php.net/manual/en/tutorial.php/" target="_blank" class="source-item">PHP <span>Backend Dev</span></a>
+        <a href="https://www.w3schools.com/sql/" target="_blank" class="source-item">SQL <span>Databases</span></a>
+        <a href="https://www.mathworks.com/help/matlab/getting-started-with-matlab.html" target="_blank" class="source-item">MATLAB <span>Official Docs</span></a>
+    </div>
+</div>
+
+<footer>
+    
+</footer>
+
+<script>
+    const names = [
+        "Akeel Alaa",
+        "Mohammed Hussam",
+        "Zahraa Amer",
+        "Zahraa Ihsan",
+        "Fatima Mohammed",
+        "Malaak Wissam"
+    ];
+
+    const container = document.getElementById('cardsContainer');
+
+    names.forEach((name, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h3>${name}</h3>
+            
+            <div class="input-group">
+                <label>تقييم المشروع:</label>
+                <div style="display: flex; justify-content: space-between;">
+                    <button class="status-btn btn-good" onclick="setStatus(this, 'جيد')">جيد 👍</button>
+                    <button class="status-btn btn-bad" onclick="setStatus(this, 'غير جيد')">غير جيد 👎</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>ملاحظات إضافية:</label>
+                <textarea id="note-${index}" rows="3" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+            </div>
+
+            <button class="save-btn" onclick="saveData(${index}, '${name}')">حفظ التقييم</button>
+        `;
+        container.appendChild(card);
+    });
+
+    function setStatus(btn, status) {
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        btn.dataset.status = status;
+    }
+
+    function saveData(index, name) {
+        const card = document.querySelectorAll('.card')[index];
+        const statusBtn = card.querySelector('.status-btn.active');
+        const note = document.getElementById(`note-${index}`).value;
+
+        if (!statusBtn) {
+            alert('يرجى اختيار حالة المشروع أولاً!');
+            return;
+        }
+
+        const data = {
+            اسم_الشخص: name,
+            التقييم: statusBtn.dataset.status,
+            الملاحظات: note,
+            التوقيت: new Date().toLocaleString('ar-EG')
+        };
+
+        console.log("تم حفظ البيانات بنجاح:", data);
+        alert(`تم حفظ تقييم ${name} بنجاح!\nالنتيجة: ${data.التقييم}`);
+    }
+</script>
+
+</body>
+</html>
